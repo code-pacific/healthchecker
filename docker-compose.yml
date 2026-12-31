@@ -10,3 +10,13 @@ services:
       - "3115:3115"
 
     restart: unless-stopped
+  
+  health-checker-worker:
+    build:
+      context: .
+      dockerFile: Dockerfile
+    
+    container_name: health-checker-worker
+
+    command: ["npm", "run", "start:worker"]
+    restart: unless-stopped

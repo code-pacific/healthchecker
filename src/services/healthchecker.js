@@ -1,5 +1,5 @@
 import axios from "axios"
-import { checkServers } from "../config.js"
+// import { checkServers } from "../config.js"
 
 class HealthChecker {
     async checkHealth(api) {

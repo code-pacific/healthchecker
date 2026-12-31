@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "dev:worker": "node src/redisServices/redisWorker.js",
+    "start:worker": "node src/redisServices/redisWorker.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,9 +19,12 @@
   },
   "dependencies": {
     "axios": "^1.20.0",
+    "bullmq": "^6.9.11",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "ioredis": "^6.2.0",
     "node-cron": "^4.6.0",
-    "nodemailer": "^10.0.1"
+    "nodemailer": "^10.0.1",
+    "ssh2": "^2.0.0"
   }
 }
