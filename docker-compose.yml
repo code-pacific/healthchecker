@@ -14,7 +14,7 @@ services:
   health-checker-worker:
     build:
       context: .
-      dockerFile: Dockerfile
+      dockerfile: Dockerfile
     
     container_name: health-checker-worker
 
