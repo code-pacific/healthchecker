@@ -23,15 +23,18 @@ const emailWorker = new Worker(
             case "server-down":
                 await sendMail({ serverName, message: "🚨 Server Down Alert:", status: "Down" });
                 if (host) {
-                    BootRemoteServer({ host: host, port: port || 22, password: password, username: username, remotedir: path, startcmds: startCommand })
+                    setTimeout(() => {
+                        BootRemoteServer({ host: host, port: port || 22, password: password, username: username, remotedir: path, startcmds: startCommand });
+                    }, 2000);
                 }
                 break;
             case "server-error":
                 await sendMail({ serverName, message: "🚨 Server Down Alert:", status: "Down" });
                 if (host) {
-                    BootRemoteServer({ host: host, port: port || 22, password: password, username: username, remotedir: path, startcmds: startCommand })
+                    setTimeout(() => {
+                        BootRemoteServer({ host: host, port: port || 22, password: password, username: username, remotedir: path, startcmds: startCommand });
+                    }, 2000);
                 }
-                console.log("res", res)
                 break;
             case "server-up":
                 await sendMail({ serverName, message: "💚 Server Up Alert:", status: "Server Up" })
